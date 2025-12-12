@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapsnek - Гастрономічна карта Львова</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-stone-900 font-sans text-white relative overflow-x-hidden selection:bg-orange-500 selection:text-white">
+    <div class="fixed inset-0 z-0 opacity-40 bg-cover bg-center bg-no-repeat"
+         style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&auto=format&fit=crop&q=80');">
+    </div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-stone-900/60"></div>
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        
+        <div class="text-center mb-12">
+            <div class="inline-block p-3 bg-orange-600 rounded-full mb-4 shadow-lg shadow-orange-600/30">
+                <i data-lucide="utensils-crossed" class="text-white h-10 w-10"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-amber-400 to-orange-200 mb-4 drop-shadow-sm">
+                mapsnek
+            </h1>
+            <p class="text-orange-100/80 text-xl max-w-xl mx-auto leading-relaxed">
+                Відкрийте для себе смак міста Лева. Введіть свій бюджет, і ми знайдемо ідеальне меню.
+            </p>
+        </div>
+        <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-8 mb-16 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500"></div>
+            
+            <div class="flex flex-col gap-6 relative z-10">
+                <div>
+                    <label class="block text-lg font-medium text-orange-50 mb-3">Ваш бюджет на особу (грн)</label>
+                    <div class="relative group">
+                        <i data-lucide="dollar-sign" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-orange-400 group-focus-within:text-orange-500 transition-colors"></i>
+                        <input type="number" id="budgetInput" placeholder="Приклад: 750"
+                            class="w-full pl-12 pr-4 py-4 bg-stone-950/50 border-2 border-stone-700 rounded-xl focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 focus:outline-none text-2xl text-white placeholder-stone-500 transition-all"
+                            onkeypress="handleKeyPress(event)">
+                    </div>
+                    <p class="text-sm text-orange-200/70 mt-3 flex items-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4"></i> Ми підберемо найкращі комбінації страв
+                    </p>
+                    
+                    <p id="errorMessage" class="hidden text-red-400 text-sm mt-2 font-medium bg-red-950/30 p-2 rounded border border-red-900/50"></p>
+                </div>
+                
+                <button onclick="findMenuOptions()" id="searchButton"
+                    class="w-full bg-gradient-to-r from-orange-600 to-amber-600 text-white py-4 rounded-xl font-bold text-lg hover:from-orange-500 hover:to-amber-500 transition-all shadow-xl shadow-orange-900/40 hover:shadow-orange-600/40 flex items-center justify-center gap-3 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed">
+                    <span id="btnText" class="flex items-center gap-2"><i data-lucide="search"></i> Знайти ідеальне меню</span>
+                    <div id="btnLoader" class="loader hidden"></div>
+                </button>
+            </div>
+        </div>
+        <div id="noResults" class="hidden max-w-2xl mx-auto text-center py-16 bg-stone-800/50 backdrop-blur-md rounded-3xl border border-stone-700/50 fade-in">
+            <div class="text-6xl mb-4">🤔</div>
+            <p class="text-2xl text-orange-100 font-medium mb-2">На жаль, для цього бюджету смаколиків не знайдено.</p>
+            <p class="text-orange-200/70">Спробуйте трохи збільшити суму, Львів того вартий!</p>
+        </div>
+        <div id="resultsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-8 pb-16">
+            </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
